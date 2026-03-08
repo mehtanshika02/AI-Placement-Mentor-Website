@@ -1,0 +1,21 @@
+import { InputHTMLAttributes, forwardRef } from 'react';
+
+export const Input = forwardRef<HTMLInputElement, InputHTMLAttributes<HTMLInputElement>>(
+  ({ className = '', ...props }, ref) => {
+    return (
+      <input
+        ref={ref}
+        className={`
+          w-full px-4 py-3 rounded-xl glass border border-border
+          text-text placeholder:text-text-muted
+          focus:outline-none focus:border-neon-primary/50 focus:glow-blue-soft
+          transition-all duration-300
+          ${className}
+        `}
+        {...props}
+      />
+    );
+  }
+);
+
+Input.displayName = 'Input';
